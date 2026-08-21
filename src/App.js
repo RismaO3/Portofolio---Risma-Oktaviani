@@ -9,13 +9,16 @@ const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [visibleElements, setVisibleElements] = useState(new Set());
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [showAllDesigns, setShowAllDesigns] = useState(false);
+  const [showAllVideos, setShowAllVideos] = useState(false);
   const [showAllCerts, setShowAllCerts] = useState(false);
+  const [activeVideo, setActiveVideo] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
 
-      const sections = ['home', 'about', 'social-media', 'projects', 'certificates', 'contact'];
+      const sections = ['home', 'about', 'social-media', 'projects', 'designs', 'videos', 'certificates', 'contact'];
       const current = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
@@ -138,6 +141,25 @@ const Portfolio = () => {
     },
   ];
 
+  const designs2D = [
+    { title: "Save the Earth", image: "sosmed/saveearth.png", category: "Poster" },
+    { title: "MetaSchool", image: "sosmed/postermetaschool.png", category: "Poster" },
+    { title: "Nurturing wellnes for a better Tomorrow", image: "sosmed/poster3.png", category: "Poster" },
+    { title: "harmony in the ecosystem", image: "sosmed/poster2.png", category: "Poster" },
+    { title: "LGBT", image: "sosmed/poster.png", category: "Poster" },
+    { title: "Bersatu Menuju Kota Berkelanjutan", image: "designs/kota-berkelanjutan.png", category: "Infografis" },
+    { title: "MetaSchool - Save the Earth", image: "designs/metaschool.png", category: "Poster" },
+    { title: "Save the Earth", image: "designs/save-the-earth.png", category: "Infografis" },
+    { title: "Harmony in the Ecosystem", image: "designs/harmony-ecosystem.png", category: "Poster" },
+    { title: "Berantas LGBT, Selamatkan Generasi", image: "designs/berantas-lgbt.png", category: "Poster" },
+  ];
+
+  const youtubeVideos = [
+    { title: "Video Laporan Akhir Hibah Penelitian V - Commerce 2024", videoId: "N7ceB3Er8Sg", category: "Metaverse" },
+    { title: "Video Profil Juarameta", videoId: "UhwPuRRLMbM", category: "Video Profil" },
+    { title: "Video Laporan Akhir Hibah Penelitian V - Commerce 2024", videoId: "FNY4INQ8trg", category: "Metaverse" },
+  ];
+
   const experiences = [
     { role: "Ketua JUARAMETA", org: "Center of Excellence Metaverse UTI", period: "Mei 2025 - Sekarang", type: "Leadership" },
     { role: "Sekretaris Umum", org: "Himpunan Mahasiswa Informatika", period: "Februari 2025 - Sekarang", type: "Leadership" },
@@ -152,8 +174,9 @@ const Portfolio = () => {
     { name: "Canva Pro", description: "Graphic Design & Visual Content", category: "Design Tools", icon: "icons/canva.png" },
     { name: "CapCut & Premiere", description: "Video Production & Motion Graphics", category: "Video Editing", icon: "icons/capcut.png" },
     { name: "CorelDraw", description: "Vector Graphics & Illustration", category: "Design Software", icon: "icons/coreldraw.png" },
-    { name: "Google Workspace", description: "Email & Collaboration", category: "Collaboration Tools", icon: "icons/googleworkspace.png" }
-  ];
+    { name: "Google Workspace", description: "Email & Collaboration", category: "Collaboration Tools", icon: "icons/googleworkspace.png" },
+    { name: "Figma", description: "UI/UX Design & Prototyping", category: "Design Tools", icon: "icons/figma.svg" },
+    { name: "Adobe Photoshop", description: "Graphic Design & Visual Content", category: "Design Tools", icon: "icons/ps.jpg" } ];
 
   const specialties = [
     {
@@ -329,10 +352,46 @@ const Portfolio = () => {
         "Created compelling visual content showcasing 3D projects",
         "Established thought leadership in metaverse education space"
       ]
-    }
+    },
+
+     {
+      title: "JUARAMETACORP",
+      image: "sosmed/igjmc.jpeg",
+      handle: "@juarametacorp",
+      igUrl: "https://instagram.com/juarametacorp",
+      focus: "Employer Branding & Corporate Content",
+      objectives: [
+        "Developing engaging educational content for scholarship information",
+        "Building strong community engagement through strategic posting",
+        "Creating comprehensive FAQ series and testimonial content"
+      ],
+      achievements: [
+        "Increased follower engagement by implementing visual storytelling",
+        "Developed consistent brand identity across all social platforms"
+      ]
+    },
+
+     {
+      title: "PT ARGA BUMI INDONESIA",
+      image: "sosmed/igarga.png",
+      handle: "@ibatek.uti",
+      igUrl: "https://instagram.com/lifeatargabumi",
+      focus: "Employer Branding & Corporate Content",
+      objectives: [
+        "Developing engaging educational content for scholarship information",
+        "Building strong community engagement through strategic posting",
+        "Creating comprehensive FAQ series and testimonial content"
+      ],
+      achievements: [
+        "Increased follower engagement by implementing visual storytelling",
+        "Developed consistent brand identity across all social platforms"
+      ]
+    },
   ];
 
   const visibleProjects = showAllProjects ? projects : projects.slice(0, 3);
+  const visibleDesigns = showAllDesigns ? designs2D : designs2D.slice(0, 10);
+  const visibleVideos = showAllVideos ? youtubeVideos : youtubeVideos.slice(0, 6);
   const visibleCerts = showAllCerts ? certificates : certificates.slice(0, 3);
 
   return (
@@ -416,7 +475,7 @@ const Portfolio = () => {
             </div>
 
             <div className="hidden md:flex space-x-1">
-              {['Home', 'About', 'Specialties', 'Projects', 'Certificates', 'Contact'].map((item) => (
+              {['Home', 'About', 'Specialties', 'Projects', 'Designs', 'Videos', 'Certificates', 'Contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase().replace(' ', '-').replace('specialties', 'social-media'))}
@@ -442,7 +501,7 @@ const Portfolio = () => {
         {isMenuOpen && (
           <div className="md:hidden glass border-t animate-fadeInUp">
             <div className="px-4 py-4 space-y-2">
-              {['Home', 'About', 'Specialties', 'Projects', 'Certificates', 'Contact'].map((item) => (
+              {['Home', 'About', 'Specialties', 'Projects', 'Designs', 'Videos', 'Certificates', 'Contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase().replace(' ', '-').replace('specialties', 'social-media'))}
@@ -689,12 +748,12 @@ const Portfolio = () => {
         </div>
       </section>
 
-      {/* Projects */}
+      {/* Projects (3D Environment) */}
       <section id="projects" className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20 ">
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
-              Featured <span className="text-gradient">Projects</span>
+              Featured <span className="text-gradient">Projects 3D </span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Immersive 3D environments and digital experiences that push creative boundaries
@@ -759,6 +818,148 @@ const Portfolio = () => {
               </button>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* 2D Design Works */}
+      <section id="designs" className="py-24 bg-gradient-custom">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-20 ">
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+              2D <span className="text-gradient">Design</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Posters, infographics, and graphic design materials for academic purposes, social campaigns, and corporate branding and visual communication.
+            </p>
+            <div className="w-24 h-1.5 bg-blue-600 mx-auto rounded-full mt-6"></div>
+          </div>
+
+          {/* Grid poster rapat, gaya galeri Canva */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            {visibleDesigns.map((design, idx) => (
+              <div
+                key={idx}
+                className="group relative aspect-[3/4] rounded-xl overflow-hidden shadow-md hover:shadow-xl cursor-pointer transition-all duration-300"
+              >
+                <img
+                  src={design.image}
+                  alt={design.title}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+
+                <div className="absolute top-2 left-2">
+                  <span className="bg-white/90 backdrop-blur-sm text-blue-600 px-2 py-0.5 rounded-full text-[10px] font-bold shadow-sm">
+                    {design.category}
+                  </span>
+                </div>
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                  <h3 className="text-white font-bold text-sm leading-tight line-clamp-2">
+                    {design.title}
+                  </h3>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Lihat selanjutnya / Lihat lebih sedikit */}
+          {designs2D.length > 10 && (
+            <div className="text-center mt-10">
+              {!showAllDesigns ? (
+                <button
+                  onClick={() => setShowAllDesigns(true)}
+                  className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition-all hover-lift"
+                >
+                  Lihat selanjutnya
+                </button>
+              ) : (
+                <button
+                  onClick={() => { setShowAllDesigns(false); window.scrollTo({ top: document.getElementById('designs').offsetTop - 80, behavior: 'smooth' }); }}
+                  className="border-2 border-blue-600 text-blue-600 px-6 py-3 rounded-xl font-semibold hover:bg-blue-600 hover:text-white transition-all hover-lift mt-4"
+                >
+                  Tampilkan lebih sedikit
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* YouTube Videos */}
+      <section id="videos" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-20 ">
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+              Video <span className="text-gradient">Showcase</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Creative process documentation, tutorials, and metaverse project showcases in video format.
+            </p>
+            <div className="w-24 h-1.5 bg-blue-600 mx-auto rounded-full mt-6"></div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {visibleVideos.map((video, idx) => (
+              <div key={idx} className="group bg-white rounded-2xl shadow-elegant hover-lift overflow-hidden hover-glow transition-all duration-500">
+                <div className="relative aspect-video overflow-hidden bg-gray-900">
+                  {activeVideo === video.videoId ? (
+                    <iframe
+                      className="absolute inset-0 w-full h-full"
+                      src={`https://www.youtube.com/embed/${video.videoId}?autoplay=1`}
+                      title={video.title}
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    ></iframe>
+                  ) : (
+                    <button
+                      onClick={() => setActiveVideo(video.videoId)}
+                      className="absolute inset-0 w-full h-full group/play"
+                      aria-label={`Play ${video.title}`}
+                    >
+                      <img
+                        src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`}
+                        alt={video.title}
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
+                        <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-xl group-hover/play:scale-110 transition-transform duration-300">
+                          <Play className="w-7 h-7 text-white ml-1" fill="white" />
+                        </div>
+                      </div>
+                      <div className="absolute top-4 left-4">
+                        <span className="glass text-blue-600 px-3 py-1.5 rounded-full text-sm font-bold">{video.category}</span>
+                      </div>
+                    </button>
+                  )}
+                </div>
+
+                <div className="p-6">
+                  <h3 className="font-bold text-lg text-gray-900 leading-tight group-hover:text-blue-600 transition-colors">{video.title}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {youtubeVideos.length > 6 && (
+            <div className="text-center mt-10">
+              {!showAllVideos ? (
+                <button
+                  onClick={() => setShowAllVideos(true)}
+                  className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition-all hover-lift"
+                >
+                  Lihat selanjutnya
+                </button>
+              ) : (
+                <button
+                  onClick={() => { setShowAllVideos(false); setActiveVideo(null); window.scrollTo({ top: document.getElementById('videos').offsetTop - 80, behavior: 'smooth' }); }}
+                  className="border-2 border-blue-600 text-blue-600 px-6 py-3 rounded-xl font-semibold hover:bg-blue-600 hover:text-white transition-all hover-lift mt-4"
+                >
+                  Tampilkan lebih sedikit
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
