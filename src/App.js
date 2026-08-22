@@ -59,6 +59,17 @@ const Portfolio = () => {
 
   const projects = [
     {
+  title: "Roblox Rumah Adat Lampung",
+  image: "projects/adatlampung.png",
+  category: "Virtual Heritage",
+  type: "Roblox",
+  description: "Pengalaman virtual Rumah Adat Lampung di Roblox yang menghadirkan arsitektur tradisional, budaya lokal, serta eksplorasi interaktif untuk mendukung edukasi dan pelestarian warisan budaya.",
+  tools: ["Blender", "Roblox Studio"],
+  year: "2026",
+  demoLink: "https://www.roblox.com/share?code=1796e64918790b4bb2e48bc90f92a872&type=ExperienceDetails&stamp=1786724179596",
+},
+
+    {
       title: "MetaSchool SMP ISLAM AZZAHRA",
       image: "projects/Azzahra.png",
       category: "MetaSchool",
@@ -76,7 +87,7 @@ const Portfolio = () => {
       description: "Ido & Adi Pesisir Barat is an educational adventure game where players explore mangrove forests and learn their vital role in protecting coastal ecosystems",
       tools: ["Blender", "Unity"],
       year: "2025",
-      demoLink: "https://www.spatial.io/s/Pasar-Kreatif-dan-Seni-67569629bce99bc7f7b9241a?share=1789966570546314383",
+      demoLink: "..",
     },
     {
       title: "Metaverse Universitas Islam Makassar",
@@ -141,16 +152,13 @@ const Portfolio = () => {
   ];
 
   const designs2D = [
-    { title: "Save the Earth", image: "sosmed/saveearth.png", category: "Poster" },
-    { title: "MetaSchool", image: "sosmed/postermetaschool.png", category: "Poster" },
-    { title: "Nurturing wellnes for a better Tomorrow", image: "sosmed/poster3.png", category: "Poster" },
-    { title: "harmony in the ecosystem", image: "sosmed/poster2.png", category: "Poster" },
-    { title: "LGBT", image: "sosmed/poster.png", category: "Poster" },
-    { title: "Bersatu Menuju Kota Berkelanjutan", image: "designs/kota-berkelanjutan.png", category: "Infografis" },
-    { title: "MetaSchool - Save the Earth", image: "designs/metaschool.png", category: "Poster" },
-    { title: "Save the Earth", image: "designs/save-the-earth.png", category: "Infografis" },
-    { title: "Harmony in the Ecosystem", image: "designs/harmony-ecosystem.png", category: "Poster" },
-    { title: "Berantas LGBT, Selamatkan Generasi", image: "designs/berantas-lgbt.png", category: "Poster" },
+    { title: "Save the Earth", image: "sosmed/saveearth.png", category: "Poster", ratio: "a4" },
+    { title: "MetaSchool", image: "sosmed/postermetaschool.png", category: "Poster", ratio: "a4" },
+    { title: "Nurturing wellnes for a better Tomorrow", image: "sosmed/poster3.png", category: "Poster", ratio: "a4" },
+    { title: "harmony in the ecosystem", image: "sosmed/poster2.png", category: "Poster", ratio: "a4" },
+    { title: "LGBT", image: "sosmed/poster.png", category: "Poster", ratio: "a4" },
+    { title: "flyer roblox", image: "sosmed/flyer2.png", category: "flyer", ratio: "square" },
+    { title: "flyer", image: "sosmed/flyer3.png", category: "flyer", ratio: "square" },
   ];
 
   const youtubeVideos = [
@@ -833,7 +841,7 @@ const Portfolio = () => {
             <div className="w-24 h-1.5 bg-blue-600 mx-auto rounded-full mt-6"></div>
           </div>
 
-          {/* Grid poster rapat, gaya galeri Canva */}
+          {/* Grid poster rapat, gaya galeri Canva - kartu 1:1 */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {visibleDesigns.map((design, idx) => (
               <div
