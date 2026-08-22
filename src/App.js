@@ -607,9 +607,9 @@ const Portfolio = () => {
               <div className="glass-dark p-8 rounded-2xl text-white hover-lift transition-all duration-500">
                 <h3 className="text-3xl font-bold mb-6">Risma Oktaviani</h3>
                 <div className="space-y-6 leading-relaxed">
-                  <p className="text-lg text-blue-50">Currently pursuing a Bachelor's degree in Informatics at the Indonesian Technocrat University, specializing in Creative Design, 3D Modeling, and Content Strategy.</p>
-                  <p className="text-blue-100">Experienced in developing metaverse environments, engaging visual content, and leading creative teams for innovative digital solutions.</p>
-                  <p className="text-blue-100">Combining technical expertise with creative vision to deliver captivating and meaningful digital experiences.</p>
+                  <p className="text-lg text-blue-50">Bachelor's degree graduate in Informatics from Indonesian Technocrat University, with a strong focus on Creative Design, 3D Modeling, and Content Strategy.</p>
+                  <p className="text-blue-100">Experienced in graphic design, creating engaging visual content, developing branding materials, and delivering creative solutions for digital and marketing needs.</p>
+                  <p className="text-blue-100">Combining technical expertise with creative vision to craft impactful, user-centered, and meaningful digital experiences.</p>
                 </div>
                 <div className="flex items-center gap-4 mt-8 pt-6 border-t border-white/20">
                   <MapPin className="w-5 h-5 text-blue-300" />
