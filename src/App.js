@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ChevronDown, Phone, Instagram, ExternalLink, Award, Briefcase, Star, MapPin, Play, Layers, Palette, Camera, Eye, Linkedin } from 'lucide-react';
-
+import { Menu, X, ChevronDown, Phone, Instagram, ExternalLink, Award, Briefcase, MapPin, Play, Layers, Palette, Camera, Eye, Linkedin } from 'lucide-react';
 const Portfolio = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
