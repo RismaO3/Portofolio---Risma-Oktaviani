@@ -390,6 +390,8 @@ const Portfolio = () => {
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800&display=swap');
         * { font-family: 'Inter', sans-serif; }
         html { scroll-behavior: smooth; }
+        .showcase { --spread: .6; }
+        @media (min-width: 640px) { .showcase { --spread: 1; } }
 
         @keyframes fadeInUp { from {opacity:0;transform:translateY(40px);} to {opacity:1;transform:translateY(0);} }
         @keyframes slideInLeft { from {opacity:0;transform:translateX(-40px);} to {opacity:1;transform:translateX(0);} }
@@ -569,16 +571,16 @@ const Portfolio = () => {
           </div>
 
           <div className="flex-1 flex flex-col items-center justify-center py-8">
-            <h1 className="text-[72px] sm:text-[120px] lg:text-[156px] font-black leading-none tracking-tight text-[#1F3FAE] text-center">
+            <h1 className="text-[17vw] sm:text-[120px] lg:text-[156px] font-black leading-none tracking-tight text-[#1F3FAE] text-center">
               Porto<span className="italic font-normal text-[#1A2FB5]" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>folio</span>
             </h1>
 
-            <div className="relative mt-8 w-full max-w-3xl h-[300px] sm:h-[380px] flex items-center justify-center">
+            <div className="showcase relative mt-8 w-full max-w-3xl h-[300px] sm:h-[380px] flex items-center justify-center">
               {showcaseCards.map((card, idx) => (
                 <div
                   key={idx}
-                  className="absolute top-1/2 left-1/2 w-36 sm:w-48 aspect-[3/4] rounded-xl overflow-hidden shadow-2xl border-4 border-white transition-transform duration-500 hover:scale-105 hover:z-30"
-                  style={{ transform: `translate(-50%, -50%) translateX(${card.x}) rotate(${card.rot})`, zIndex: card.z }}
+                  className="absolute top-[40%] sm:top-1/2 left-1/2 w-28 sm:w-48 aspect-[3/4] rounded-xl overflow-hidden shadow-2xl border-4 border-white transition-transform duration-500 hover:scale-105 hover:z-30"
+                  style={{ transform: `translate(-50%, -50%) translateX(calc(${card.x} * var(--spread))) rotate(${card.rot})`, zIndex: card.z }}
                 >
                   <img src={card.image} alt="" className="w-full h-full object-cover" />
                 </div>
@@ -621,7 +623,7 @@ const Portfolio = () => {
         </div>
 
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 py-16">
-          <h2 className="font-light text-white max-w-[640px] text-[28px] sm:text-[36px] lg:text-[46px] leading-[1.05] tracking-[-0.02em]">
+          <h2 className="font-light text-white max-w-[640px] text-[26px] sm:text-[36px] lg:text-[46px] leading-[1.3] sm:leading-[1.05] tracking-[-0.02em]">
             Hi, I'm <span className="italic font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Risma.</span>
             <br />
             a <span className="italic font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Graphic Designer</span> based in Indonesia. Here you can see some of my latest design &amp; projects.
@@ -645,12 +647,12 @@ const Portfolio = () => {
 
       {/* About */}
       {currentPage === 'about' && (
-      <section id="about" className="py-14 sm:py-16 bg-white relative overflow-hidden">
+      <section id="about" className="pt-28 pb-14 sm:pb-16 bg-white relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-40"></div>
         <div className="hidden lg:block blob-shape bg-gradient-to-br from-blue-50 to-gray-100 opacity-70" style={{ top: '5%', right: '-120px', width: 360, height: 360 }}></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-8 fade-in-on-scroll">
-            <h2 className="text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
               About <span className="text-gradient">Me</span>
             </h2>
             <div className="w-24 h-1.5 bg-[#96E600] mx-auto rounded-full"></div>
@@ -707,7 +709,7 @@ const Portfolio = () => {
                       <button
                         key={tab.id}
                         onClick={() => setAboutTab(tab.id)}
-                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 ${
+                        className={`w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 ${
                           aboutTab === tab.id ? 'btn-gradient text-white shadow-md' : 'bg-[#F5F5F5] text-gray-600 hover:text-[#1F3FAE]'
                         }`}
                       >
@@ -805,14 +807,14 @@ const Portfolio = () => {
 
       {/* Specialties / Social Media */}
       {currentPage === 'services' && (
-      <section id="social-media" className="py-24 bg-gradient-custom relative overflow-hidden">
+      <section id="social-media" className="pt-28 pb-16 sm:pb-24 bg-gradient-custom relative overflow-hidden">
         <div className="hidden lg:block blob-shape bg-gradient-to-br from-blue-100/60 to-gray-100/60" style={{ top: '-100px', left: '-100px', width: 320, height: 320 }}></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-20 fade-in-on-scroll">
-            <h2 className="text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
+          <div className="text-center mb-10 sm:mb-20 fade-in-on-scroll">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
               Creative <span className="text-gradient">Specialties</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Comprehensive creative solutions spanning digital design, 3D environments, and strategic content development
             </p>
             <div className="w-24 h-1.5 bg-[#96E600] mx-auto rounded-full mt-6"></div>
@@ -848,15 +850,15 @@ const Portfolio = () => {
       {/* Projects (3D Environment) */}
       {currentPage === 'projects' && (
       <>
-      <section id="projects" className="py-24 bg-white relative overflow-hidden">
+      <section id="projects" className="pt-28 pb-16 sm:pb-24 bg-white relative overflow-hidden">
         <div className="hidden lg:block rect-shape bg-gradient-to-br from-gray-100 to-blue-100 opacity-80 rotate-6" style={{ top: '8%', right: '-60px', width: 220, height: 220 }}></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-10">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#1F3FAE] mb-3">My Portfolio</span>
-            <h2 className="text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
               Featured <span className="text-gradient">Projects 3D </span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Immersive 3D environments and digital experiences that push creative boundaries
             </p>
             <div className="w-24 h-1.5 bg-[#96E600] mx-auto rounded-full mt-6"></div>
@@ -972,8 +974,8 @@ const Portfolio = () => {
                   )}
 
                   {/* FOOTER */}
-                  <div className="mt-6 pt-5 border-t border-gray-100 flex items-center justify-between">
-                    <div className="flex items-center gap-5">
+                  <div className="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-4">
                       <div className="flex items-center gap-2 text-gray-500 text-xs">
                         <Layers size={14} />
                         {project.type}
@@ -992,7 +994,7 @@ const Portfolio = () => {
                         if (project.demoLink)
                           window.open(project.demoLink, "_blank");
                       }}
-                      className="text-[#1F3FAE] font-semibold text-sm hover:underline flex items-center gap-2"
+                      className="text-[#1F3FAE] font-semibold text-sm hover:underline flex items-center gap-2 whitespace-nowrap"
                     >
                       Live Demo
                       <ExternalLink size={15} />
@@ -1018,15 +1020,15 @@ const Portfolio = () => {
       </section>
 
       {/* 2D Design Works */}
-      <section id="designs" className="py-24 bg-gradient-custom relative overflow-hidden">
+      <section id="designs" className="py-16 sm:py-24 bg-gradient-custom relative overflow-hidden">
         <div className="hidden lg:block capsule-shape bg-gradient-to-r from-blue-200/60 to-gray-200/60" style={{ bottom: '10%', left: '-60px', width: 220, height: 70 }}></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-14 fade-in-on-scroll">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#1F3FAE] mb-3">Creative Works</span>
-            <h2 className="text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
               2D <span className="text-gradient">Design Works</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Posters, flyers, and graphic design materials for campaigns, branding, and visual communication
             </p>
             <div className="w-24 h-1.5 bg-[#96E600] mx-auto rounded-full mt-6"></div>
@@ -1093,14 +1095,14 @@ const Portfolio = () => {
       </section>
 
       {/* YouTube Videos */}
-      <section id="videos" className="py-24 bg-white relative overflow-hidden">
+      <section id="videos" className="py-16 sm:py-24 bg-white relative overflow-hidden">
         <div className="hidden lg:block blob-shape bg-gradient-to-br from-blue-100 to-gray-100 opacity-80" style={{ bottom: '-80px', right: '-80px', width: 280, height: 280 }}></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
+          <div className="text-center mb-10 sm:mb-20">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
               Video <span className="text-gradient">Showcase</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Creative process documentation, tutorials, and metaverse project showcases in video format.
             </p>
             <div className="w-24 h-1.5 bg-[#96E600] mx-auto rounded-full mt-6"></div>
@@ -1172,14 +1174,14 @@ const Portfolio = () => {
       </section>
 
       {/* Certificates */}
-      <section id="certificates" className="py-24 bg-gradient-custom relative overflow-hidden">
+      <section id="certificates" className="py-16 sm:py-24 bg-gradient-custom relative overflow-hidden">
         <div className="hidden lg:block blob-shape bg-gradient-to-br from-blue-100/60 to-gray-100/60" style={{ top: '-90px', right: '-90px', width: 300, height: 300 }}></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
+          <div className="text-center mb-10 sm:mb-20">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1F3FAE] mb-6">
               Certificates & <span className="text-gradient">Recognition</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Continuous learning and professional development in creative and technical fields
             </p>
             <div className="w-24 h-1.5 bg-[#96E600] mx-auto rounded-full mt-6"></div>
@@ -1369,12 +1371,12 @@ const Portfolio = () => {
 
       {/* Who I Am teaser (Home) */}
       {currentPage === 'home' && (
-      <section className="py-24 bg-gradient-custom relative overflow-hidden">
+      <section className="py-16 sm:py-24 bg-gradient-custom relative overflow-hidden">
         <div className="hidden lg:block blob-shape bg-gradient-to-br from-blue-100/60 to-gray-100/60" style={{ top: '-80px', right: '-100px', width: 300, height: 300 }}></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-14 fade-in-on-scroll">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#1F3FAE] mb-3">Who I Am</span>
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-2 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-2 leading-tight">
               Designer by Craft, <br className="hidden sm:block" />
               <span className="text-gradient">Storyteller by Passion</span>
             </h2>
@@ -1464,7 +1466,7 @@ const Portfolio = () => {
 
       {/* Contact */}
       {currentPage === 'home' && (
-      <section id="contact" className="py-24 bg-white relative overflow-hidden">
+      <section id="contact" className="py-16 sm:py-24 bg-white relative overflow-hidden">
         <div className="hidden lg:block blob-shape bg-gradient-to-br from-blue-100 via-gray-100 to-white opacity-80" style={{ top: '-100px', left: '-100px', width: 320, height: 320 }}></div>
         <div className="hidden lg:block capsule-shape bg-gradient-to-r from-blue-200/50 to-gray-200/50" style={{ bottom: '5%', right: '-60px', width: 200, height: 64 }}></div>
         <div className="hidden lg:block dot-accent bg-[#96E600]" style={{ top: '20%', right: '15%', width: 14, height: 14 }}></div>
@@ -1473,7 +1475,7 @@ const Portfolio = () => {
             {/* Left — heading, blurb, social icons */}
             <div className="fade-in-on-scroll text-center lg:text-left">
               <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#1F3FAE] mb-3">Get In Touch</span>
-              <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 leading-tight">
                 <span className="text-[#1F3FAE]">Let's Create</span><br />
                 <span className="text-gradient">Together</span>
               </h2>
