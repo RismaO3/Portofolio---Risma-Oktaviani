@@ -71,16 +71,6 @@ const Portfolio = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage]);
 
-  // Legacy helper kept for in-page anchors (e.g. jumping between Projects/Designs/Videos/Certificates
-  // once they're all mounted together on the Projects page).
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
-    }
-  };
-
   const showcaseCards = [
     { image: 'sosmed/flyer2.png', x: '-180px', rot: '-10deg', z: 10 },
     { image: 'sosmed/poster2.png', x: '-90px', rot: '-5deg', z: 11 },
@@ -210,7 +200,8 @@ const Portfolio = () => {
     { role: "Koordinator Divisi Humas dan Media Sosial", org: "Center of Excellence Metaverse UTI", period: "Agustus 2024 - April 2025", type: "Social Media" },
     { role: "Ketua Divisi - KOMINFO", org: "Ikatan Beasiswa Teknokrat", period: "Maret 2024 - Januari 2025", type: "Communications" },
     { role: "Sekretaris Divisi - KOMINFO", org: "Himpunan Mahasiswa Informatika", period: "Februari 2023 - Februari 2024", type: "Communications" },
-   ];
+    { role: "Staf Divisi Pendidikan", org: "Himpunan Mahasiswa Informatika", period: "Juli 2022 - Februari 2023", type: "Education" }
+  ];
 
   const education = {
     school: "Universitas Teknokrat Indonesia",
@@ -222,8 +213,9 @@ const Portfolio = () => {
       "Mawapres Teknokrat 2024",
     ],
     highlights: [
-      "Wisudawan Teladan 1 FTIK Universitas Teknokrat Indonesia","Wisudawan Terbaik 1 Prodi Informatika Universitas Teknokrat Indonesia",
+      "Wisudawan Teladan 1 FTIK Universitas Teknokrat Indonesia",
       "Membawakan Orasi Ilmiah dalam Bahasa Lampung pada acara Wisuda Sarjana dan Pascasarjana Periode I Tahun 2026",
+      "Wisudawan Terbaik 1 Program Studi Informatika Universitas Teknokrat Indonesia",
     ],
   };
 
